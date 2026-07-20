@@ -95,7 +95,7 @@ final class AppState: ObservableObject {
                 .publisher(for: \.frontmostApplication)
                 .mapToVoid(),
             // Clicking into a fullscreen space from another space is also ignored.
-            UniversalEventMonitor
+            EventMonitor
                 .publisher(for: .leftMouseDown)
                 .delay(for: 0.1, scheduler: DispatchQueue.main)
                 .mapToVoid()
