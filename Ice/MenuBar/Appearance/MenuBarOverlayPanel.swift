@@ -179,7 +179,7 @@ final class MenuBarOverlayPanel: NSPanel {
             publisher(for: \.isOnActiveSpace)
                 .receive(on: DispatchQueue.main)
                 .mapToVoid(),
-            UniversalEventMonitor.publisher(for: .leftMouseUp)
+            EventMonitor.publisher(for: .leftMouseUp)
                 .filter { [weak self] _ in self?.isOnActiveSpace ?? false }
                 .mapToVoid()
         )

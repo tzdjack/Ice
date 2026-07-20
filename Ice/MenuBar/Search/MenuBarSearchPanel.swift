@@ -21,7 +21,7 @@ final class MenuBarSearchPanel: NSPanel {
     private var cancellables = Set<AnyCancellable>()
 
     /// Monitor for mouse down events.
-    private lazy var mouseDownMonitor = UniversalEventMonitor(
+    private lazy var mouseDownMonitor = EventMonitor(
         mask: [.leftMouseDown, .rightMouseDown, .otherMouseDown]
     ) { [weak self, weak appState] event in
         guard
@@ -38,7 +38,7 @@ final class MenuBarSearchPanel: NSPanel {
     }
 
     /// Monitor for key down events.
-    private lazy var keyDownMonitor = UniversalEventMonitor(
+    private lazy var keyDownMonitor = EventMonitor(
         mask: [.keyDown]
     ) { [weak self] event in
         if KeyCode(rawValue: Int(event.keyCode)) == .escape {

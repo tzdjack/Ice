@@ -47,7 +47,7 @@ final class MenuBarSection {
 
     /// An event monitor that handles starting the rehide timer when the mouse
     /// is outside of the menu bar.
-    private var rehideMonitor: UniversalEventMonitor?
+    private var rehideMonitor: EventMonitor?
 
     /// A Boolean value that indicates whether the Ice Bar should be used.
     private var useIceBar: Bool {

@@ -16,7 +16,7 @@ final class HotkeyRecorderModel: ObservableObject {
 
     let hotkey: Hotkey
 
-    private lazy var monitor = LocalEventMonitor(mask: .keyDown) { [weak self] event in
+    private lazy var monitor = EventMonitor(mask: .keyDown) { [weak self] event in
         guard let self else {
             return event
         }

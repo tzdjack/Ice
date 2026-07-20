@@ -6,10 +6,10 @@
 import SwiftUI
 
 private final class LocalEventMonitorModifierState: ObservableObject {
-    let monitor: LocalEventMonitor
+    let monitor: EventMonitor
 
     init(mask: NSEvent.EventTypeMask, action: @escaping (NSEvent) -> NSEvent?) {
-        self.monitor = LocalEventMonitor(mask: mask, handler: action)
+        self.monitor = EventMonitor(mask: mask, handler: action)
         self.monitor.start()
     }
 

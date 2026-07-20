@@ -199,8 +199,8 @@ final class MenuBarItemManager: ObservableObject {
             .store(in: &c)
 
         Publishers.Merge(
-            UniversalEventMonitor.publisher(for: mouseTrackingMask),
-            RunLoopLocalEventMonitor.publisher(for: mouseTrackingMask, mode: .eventTracking)
+            EventMonitor.publisher(for: mouseTrackingMask),
+            EventMonitor.publisher(for: mouseTrackingMask, mode: .eventTracking)
         )
         .removeDuplicates()
         .sink { [weak self] event in
@@ -545,8 +545,8 @@ extension MenuBarItemManager {
 
             await withCheckedContinuation { continuation in
                 cancellable = Publishers.Merge(
-                    UniversalEventMonitor.publisher(for: .flagsChanged),
-                    RunLoopLocalEventMonitor.publisher(for: .flagsChanged, mode: .eventTracking)
+                    EventMonitor.publisher(for: .flagsChanged),
+                    EventMonitor.publisher(for: .flagsChanged, mode: .eventTracking)
                 )
                 .removeDuplicates()
                 .sink { _ in

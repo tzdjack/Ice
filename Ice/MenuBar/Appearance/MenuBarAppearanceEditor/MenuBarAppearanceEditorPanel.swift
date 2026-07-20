@@ -82,7 +82,7 @@ extension MenuBarAppearanceEditorPanel: NSPopoverDelegate {
 private final class MenuBarAppearanceEditorPopover: NSPopover {
     private weak var appState: AppState?
 
-    private(set) lazy var mouseDownMonitor = GlobalEventMonitor(mask: .leftMouseDown) { [weak self] _ in
+    private(set) lazy var mouseDownMonitor = EventMonitor(mask: .leftMouseDown) { [weak self] _ in
         self?.performClose(self)
     }
 

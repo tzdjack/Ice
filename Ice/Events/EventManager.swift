@@ -18,7 +18,7 @@ final class EventManager {
     // MARK: Monitors
 
     /// Monitor for mouse down events.
-    private(set) lazy var mouseDownMonitor = UniversalEventMonitor(
+    private(set) lazy var mouseDownMonitor = EventMonitor(
         mask: [.leftMouseDown, .rightMouseDown]
     ) { [weak self] event in
         guard let self else {
@@ -38,7 +38,7 @@ final class EventManager {
     }
 
     /// Monitor for mouse up events.
-    private(set) lazy var mouseUpMonitor = UniversalEventMonitor(
+    private(set) lazy var mouseUpMonitor = EventMonitor(
         mask: .leftMouseUp
     ) { [weak self] event in
         self?.handleLeftMouseUp()
@@ -46,7 +46,7 @@ final class EventManager {
     }
 
     /// Monitor for mouse dragged events.
-    private(set) lazy var mouseDraggedMonitor = UniversalEventMonitor(
+    private(set) lazy var mouseDraggedMonitor = EventMonitor(
         mask: .leftMouseDragged
     ) { [weak self] event in
         self?.handleLeftMouseDragged(with: event)
@@ -54,7 +54,7 @@ final class EventManager {
     }
 
     /// Monitor for mouse moved events.
-    private(set) lazy var mouseMovedMonitor = UniversalEventMonitor(
+    private(set) lazy var mouseMovedMonitor = EventMonitor(
         mask: .mouseMoved
     ) { [weak self] event in
         self?.handleShowOnHover()
@@ -62,7 +62,7 @@ final class EventManager {
     }
 
     /// Monitor for scroll wheel events.
-    private(set) lazy var scrollWheelMonitor = UniversalEventMonitor(
+    private(set) lazy var scrollWheelMonitor = EventMonitor(
         mask: .scrollWheel
     ) { [weak self] event in
         self?.handleShowOnScroll(with: event)
